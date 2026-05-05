@@ -2,6 +2,8 @@
 
 Welcome to the project wiki. This repository implements a 3D point cloud pipeline for detecting surface anomalies in solar panels using PointNet-based deep learning.
 
+![CNN Animation](https://github.com/vdumoulin/conv_arithmetic/raw/master/gif/same_padding_no_strides.gif)
+
 ## Wiki Pages
 
 | Page | Description |
