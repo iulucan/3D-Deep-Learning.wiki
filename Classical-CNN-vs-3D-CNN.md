@@ -161,3 +161,24 @@ A 2D CNN is equivariant to 2D translations because the convolution kernel slides
 | [Wang et al., DGCNN (2019)](https://arxiv.org/abs/1801.07829) | Dynamic graph edge convolutions |
 | [Graham et al., SparseConvNet (2018)](https://arxiv.org/abs/1706.01307) | Sparse 3D convolutions for efficiency |
 | [Zhao et al., Point Transformer (2021)](https://arxiv.org/abs/2012.09164) | Self-attention on 3D point neighborhoods |
+
+---
+
+## Interactive Learning
+
+**[TensorFlow Playground](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.60858&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false)** — an in-browser neural network simulator by Google. No installation needed.
+
+The link above opens a pre-configured network that demonstrates how a small neural network (4 → 2 hidden units, tanh activation) learns to separate a circular dataset. You can experiment live with:
+
+| Parameter | What it shows |
+|-----------|---------------|
+| **Layers / neurons** | How depth and width affect the learned decision boundary |
+| **Activation function** | tanh vs ReLU vs sigmoid — non-linearity is what makes deep learning powerful |
+| **Learning rate** | Too high → diverges, too low → slow convergence |
+| **Regularization** | L1/L2 penalty to reduce overfitting |
+| **Dataset** | Circle, XOR, Gaussian, spiral — each requires different network capacity |
+| **Noise** | Robustness of the learned boundary under noisy data |
+
+> **Try this:** increase the noise to 50, add a third hidden layer, and watch whether the network still converges. Then switch the dataset to "Spiral" — one of the hardest to separate — and see how many layers you need.
+
+This is the 2D classification analogue of what the PointNet classifier does in 3D: learning a non-linear boundary between *normal* and *anomalous* geometries.
