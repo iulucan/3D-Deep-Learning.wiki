@@ -2,6 +2,11 @@
 
 Welcome to the project wiki. This repository implements a 3D point cloud pipeline for detecting surface anomalies in solar panels using PointNet-based deep learning.
 
+![VGG-16 CNN Architecture](https://cdn.learnopencv.com/wp-content/uploads/2023/01/04090236/Convolutional-Neural-Networks.png)
+*VGG-16 CNN architecture — Conv layers extract hierarchical features, max pooling reduces spatial dimensions, fully connected layers produce the final classification. Source: [LearnOpenCV](https://learnopencv.com/understanding-convolutional-neural-networks-cnn/)*
+
+---
+
 ## Wiki Pages
 
 | Page | Description |
