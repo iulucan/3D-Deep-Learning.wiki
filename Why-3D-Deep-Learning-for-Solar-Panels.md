@@ -11,6 +11,9 @@ Traditional inspection workflows rely on:
 
 All three are fundamentally **2D methods**. They capture surface appearance or temperature but discard the depth dimension — and many critical failure modes are geometric, not photometric.
 
+![2D CNN processing a color image](https://upload.wikimedia.org/wikipedia/commons/9/95/Convolutional_Neural_Network_with_Color_Image_Filter.gif)
+*A classical 2D CNN processes pixel color values — it has no concept of surface depth or geometric deformation.*
+
 ---
 
 ## What 2D Methods Miss
@@ -58,6 +61,15 @@ In field conditions:
 - Scan density varies with flight speed
 
 A PointNet-based model is **permutation invariant** (point order does not matter) and the T-Net alignment module compensates for **rigid body transformations**. This makes inference robust to the scan geometry without manual normalization.
+
+---
+
+## Model Training: Optimizing the Anomaly Detector
+
+The PointNet classifier is trained with gradient-based optimization ��� minimizing cross-entropy loss over labeled normal/anomaly scans.
+
+![Gradient descent converging from multiple starting points](https://upload.wikimedia.org/wikipedia/commons/a/a3/Gradient_descent.gif)
+*Gradient descent navigating a loss surface — the optimizer finds the minimum regardless of starting conditions, analogous to training the anomaly detection model.*
 
 ---
 

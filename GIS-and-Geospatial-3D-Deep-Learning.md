@@ -6,6 +6,9 @@ Geographic Information Systems (GIS) have always dealt with three-dimensional re
 
 This page connects the geospatial data domain to 3D deep learning methods, and explains how those methods apply directly to solar panel inspection at scale.
 
+![2D convolution — the operation underlying classical GIS raster analysis](https://upload.wikimedia.org/wikipedia/commons/1/19/2D_Convolution_Animation.gif)
+*Classical GIS raster analysis (slope, curvature, edge detection) is mathematically 2D convolution. Moving to 3D point clouds requires fundamentally different architectures.*
+
 ---
 
 ## Geospatial 3D Data Sources
@@ -80,9 +83,12 @@ ALS and MLS point clouds of cities are classified into ground, building, vegetat
 | **RandLA-Net** (Hu et al., 2020) | Kilometre-scale ALS segmentation | Efficient random sampling |
 | **KPConv** (Thomas et al., 2019) | Urban scene understanding | Rigid kernel convolutions on points |
 | **MinkowskiEngine** (Choy et al., 2019) | Sparse voxel 3D CNN for large scenes | Sparse conv, no memory blowup |
-| **PointTransformer** (Zhao et al., 2021) | High-accuracy segmentation | Self-attention on 3D neighborhoods |
+| **PointTransformer** (Zhao et al., 2021) | High-accuracy segmentation | Self-attention on 3D neighborhoods — see animation below |
 
 For geospatial scenes (hectares to km²), **RandLA-Net** and **KPConv** are the dominant choices because they scale efficiently without voxelization artifacts.
+
+![Attention mechanism — the core of Point Transformer](https://upload.wikimedia.org/wikipedia/commons/0/05/Attention-animated.gif)
+*Self-attention: each point attends to its neighbors weighted by geometric and feature similarity. Point Transformer applies this directly in 3D, achieving state-of-the-art on geospatial segmentation benchmarks.*
 
 ---
 

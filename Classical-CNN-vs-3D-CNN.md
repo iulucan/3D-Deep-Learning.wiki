@@ -4,6 +4,9 @@
 
 Convolutional Neural Networks were originally designed for 2D grid-structured data — images with height, width, and color channels. Extending deep learning to 3D geometry requires rethinking the input representation, the convolution operation, and how spatial structure is captured. This page contrasts classical 2D CNNs with the major 3D deep learning approaches.
 
+![CNN filter sliding over an image](https://upload.wikimedia.org/wikipedia/commons/9/90/CNN-filter-animation-1.gif)
+*A 2D convolutional filter sliding over an image — the fundamental operation of classical CNNs.*
+
 ---
 
 ## Input Representation
@@ -22,6 +25,14 @@ Convolutional Neural Networks were originally designed for 2D grid-structured da
 
 ### 2D CNN (e.g., ResNet, VGG)
 
+The core operation: a learned kernel convolves across the 2D spatial dimensions, detecting local patterns regardless of position (translation equivariance).
+
+![2D convolution kernel sliding over input](https://upload.wikimedia.org/wikipedia/commons/1/19/2D_Convolution_Animation.gif)
+*2D image-kernel convolution — the kernel slides across the input producing a feature map.*
+
+![CNN processing a color image](https://upload.wikimedia.org/wikipedia/commons/9/95/Convolutional_Neural_Network_with_Color_Image_Filter.gif)
+*A CNN filter processing RGB channels — convolution applies independently per channel then sums.*
+
 ```
 Input image (H×W×C)
     → Conv2D + BN + ReLU   (local spatial filters)
@@ -34,7 +45,10 @@ Input image (H×W×C)
 Key properties:
 - Convolution exploits **translation equivariance** on a regular grid
 - Receptive field grows with depth via pooling
-- Hugely efficient — CUDA-optimized grid operations
+- Padding and stride control the output spatial size
+
+![Effect of padding and stride on convolution output](https://upload.wikimedia.org/wikipedia/commons/0/04/Convolution_arithmetic_-_Padding_strides.gif)
+*Padding (blue border) and stride control output resolution — a critical design choice in CNN architecture.*
 
 ### 3D CNN Approaches
 
@@ -77,7 +91,14 @@ Input: point cloud
 - Captures local topology that PointNet misses
 - Edge features encode relative geometry between neighboring points
 
-#### 4. Projection-based (Multi-View CNN, RangeNet)
+#### 4. Attention-based (Point Transformer)
+
+Modern 3D architectures apply self-attention directly to point neighborhoods — borrowing the mechanism from Transformers.
+
+![Self-attention mechanism animation](https://upload.wikimedia.org/wikipedia/commons/0/05/Attention-animated.gif)
+*Attention mechanism: each element attends to all others weighted by relevance — applied to 3D point neighborhoods in Point Transformer.*
+
+#### 5. Projection-based (Multi-View CNN, RangeNet)
 
 ```
 Input: point cloud
@@ -139,3 +160,4 @@ A 2D CNN is equivariant to 2D translations because the convolution kernel slides
 | [Qi et al., PointNet++ (2017)](https://arxiv.org/abs/1706.02413) | Hierarchical local feature learning |
 | [Wang et al., DGCNN (2019)](https://arxiv.org/abs/1801.07829) | Dynamic graph edge convolutions |
 | [Graham et al., SparseConvNet (2018)](https://arxiv.org/abs/1706.01307) | Sparse 3D convolutions for efficiency |
+| [Zhao et al., Point Transformer (2021)](https://arxiv.org/abs/2012.09164) | Self-attention on 3D point neighborhoods |
