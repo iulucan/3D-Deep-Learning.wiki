@@ -1,1 +1,1 @@
-GIStechno
+GIS
