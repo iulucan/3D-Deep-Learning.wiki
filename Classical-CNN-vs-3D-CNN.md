@@ -1,0 +1,141 @@
+# Classical CNN vs 3D CNN
+
+## Overview
+
+Convolutional Neural Networks were originally designed for 2D grid-structured data — images with height, width, and color channels. Extending deep learning to 3D geometry requires rethinking the input representation, the convolution operation, and how spatial structure is captured. This page contrasts classical 2D CNNs with the major 3D deep learning approaches.
+
+---
+
+## Input Representation
+
+| Aspect | Classical 2D CNN | 3D Deep Learning |
+|--------|-----------------|-----------------|
+| **Data format** | Regular pixel grid (H × W × C) | Point cloud, voxel grid, mesh, or implicit surface |
+| **Spatial structure** | Implicit in grid position | Must be explicitly handled (unordered, irregular) |
+| **Sensor source** | RGB camera | LiDAR, structured-light, photogrammetry, depth camera |
+| **Memory (typical)** | 224×224×3 ≈ 150 KB | 1024 points × 3 coords ≈ 12 KB (PointNet) |
+| **Resolution scaling** | O(H × W) | O(N) points or O(N³) for voxels |
+
+---
+
+## Architectural Comparison
+
+### 2D CNN (e.g., ResNet, VGG)
+
+```
+Input image (H×W×C)
+    → Conv2D + BN + ReLU   (local spatial filters)
+    → MaxPool2D            (spatial downsampling)
+    → ... repeated blocks
+    → Global Average Pool
+    → FC → Softmax
+```
+
+Key properties:
+- Convolution exploits **translation equivariance** on a regular grid
+- Receptive field grows with depth via pooling
+- Hugely efficient — CUDA-optimized grid operations
+
+### 3D CNN Approaches
+
+#### 1. Voxel-based (VoxNet, 3D-ShapeNets)
+
+```
+Input: 3D occupancy grid (D×H×W)
+    → Conv3D + BN + ReLU
+    → MaxPool3D
+    → FC → output
+```
+
+- Directly extends 2D CNN to volumetric data
+- **Problem:** memory grows as O(N³) — a 128³ grid = 2M voxels
+- Sparse voxel methods (SparseConvNet, MinkowskiEngine) address this
+
+#### 2. Point-based (PointNet, PointNet++)
+
+```
+Input: unordered point set {p₁, ..., pₙ} ∈ ℝ³
+    → Per-point MLP (shared weights)
+    → Symmetric aggregation (max-pool)
+    → Global feature vector
+    → FC → output
+```
+
+- No grid required — processes raw point clouds directly
+- **Permutation invariant** by design (max-pool is order-agnostic)
+- PointNet++ adds hierarchical local grouping for fine-grained features
+
+#### 3. Graph-based (DGCNN, PointGNN)
+
+```
+Input: point cloud
+    → Build k-NN graph dynamically
+    → Edge convolutions on local neighborhoods
+    → Graph pooling → global feature
+```
+
+- Captures local topology that PointNet misses
+- Edge features encode relative geometry between neighboring points
+
+#### 4. Projection-based (Multi-View CNN, RangeNet)
+
+```
+Input: point cloud
+    → Project to 2D views (front, side, top) or range image
+    → Apply standard 2D CNN on each projection
+    → Fuse multi-view features
+```
+
+- Reuses mature 2D CNN infrastructure
+- Loses depth continuity at projection boundaries
+
+---
+
+## Key Differences at a Glance
+
+| Property | 2D CNN | Voxel 3D CNN | PointNet | DGCNN |
+|----------|--------|--------------|----------|-------|
+| Input | Image grid | Voxel grid | Point set | Point set |
+| Permutation invariant | N/A | Yes | Yes | Yes |
+| Local geometry | Via convolution | Via convolution | Weak (PointNet) | Strong (edge conv) |
+| Memory efficiency | High | Low (dense voxels) | High | High |
+| Translation equivariant | Yes | Yes | No | No |
+| Rotation invariant | No | No | Partial (T-Net) | No |
+| Computational cost | Low | High | Medium | Medium |
+
+---
+
+## The Equivariance Problem in 3D
+
+A 2D CNN is equivariant to 2D translations because the convolution kernel slides over the image grid. For 3D point clouds there is **no grid** — point ordering is arbitrary and point density varies. This forces 3D architectures to rely on either:
+
+- **Symmetric functions** (PointNet: max-pool) — global, loses local structure
+- **Dynamic neighborhood graphs** (DGCNN) — local, but more expensive
+- **Hierarchical sampling** (PointNet++) — balances local and global
+
+---
+
+## When to Use Each Approach
+
+| Scenario | Recommended approach |
+|----------|----------------------|
+| Dense voxel scan, moderate resolution | Sparse 3D CNN (MinkowskiEngine) |
+| Raw LiDAR / photogrammetry point cloud | PointNet++ or DGCNN |
+| Real-time inference, limited compute | PointNet |
+| Need fine-grained surface detail | DGCNN or PointNet++ |
+| 2D RGB + depth (RGBD) | Projection-based or point-based fusion |
+| Large-scale outdoor scene (GIS) | Sparse 3D CNN or hierarchical PointNet++ |
+
+---
+
+## Key Papers
+
+| Paper | Contribution |
+|-------|-------------|
+| [LeCun et al., 1998](http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf) | Foundational 2D CNN (LeNet) |
+| [Maturana & Scherer, VoxNet (2015)](https://www.ri.cmu.edu/pub_files/2015/9/voxnet_maturana_scherer_iros15.pdf) | First practical volumetric 3D CNN |
+| [Wu et al., 3D ShapeNets (2015)](https://arxiv.org/abs/1406.5670) | Deep belief networks on voxel grids |
+| [Qi et al., PointNet (2017)](https://arxiv.org/abs/1612.00593) | Point-based DL, permutation invariance |
+| [Qi et al., PointNet++ (2017)](https://arxiv.org/abs/1706.02413) | Hierarchical local feature learning |
+| [Wang et al., DGCNN (2019)](https://arxiv.org/abs/1801.07829) | Dynamic graph edge convolutions |
+| [Graham et al., SparseConvNet (2018)](https://arxiv.org/abs/1706.01307) | Sparse 3D convolutions for efficiency |
