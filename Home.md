@@ -18,7 +18,6 @@ Welcome to the project wiki. This repository implements a 3D point cloud pipelin
 ## Quick Links
 
 - [Repository](https://github.com/iulucan/3D-Deep-Learning)
-- [Open PR — Feature Branch](https://github.com/iulucan/3D-Deep-Learning/pull/1)
 - [PointNet Paper (Qi et al., 2017)](https://arxiv.org/abs/1612.00593)
 
 ## Interactive Tools
